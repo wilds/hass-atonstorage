@@ -615,8 +615,9 @@ def _create_entities(hass: HomeAssistant, entry: dict):
 
     controller = hass.data[DOMAIN][entry.entry_id]["controller"]
     coordinator = hass.data[DOMAIN][entry.entry_id]["coordinator"]
-    username = hass.data[DOMAIN][entry.entry_id]["username"]
-    sensors_selected = hass.data[DOMAIN][entry.entry_id]["sensors_selected"]
+    entry_data = hass.data[DOMAIN][entry.entry_id]
+    device_name = entry_data.get("device_name") or entry_data["username"]
+    sensors_selected = entry_data["sensors_selected"]
 
     for entity_description in INVERTER_SENSOR_DESCRIPTIONS:
         if entity_description.name in sensors_selected:
@@ -626,7 +627,7 @@ def _create_entities(hass: HomeAssistant, entry: dict):
                     controller=controller,
                     coordinator=coordinator,
                     description=entity_description,
-                    username=username,
+                    username=device_name,
                 )
             )
 

@@ -99,3 +99,62 @@ async def test_invalid_serial_runtime_update_failed(body, portal_controller):
         assert controller.energy_data == {"previous": "energy"}
     finally:
         await controller.async_close()
+
+
+async def test_config_flow_custom_name(portal_controller, monkeypatch):
+    """The entry title uses custom name when provided, or username if omitted."""
+    from homeassistant.const import CONF_NAME
+
+    controller, _ = portal_controller('{"serialNumber": "SN123"}')
+    monkeypatch.setattr(
+        "custom_components.atonstorage.config_flow.AtonStorage",
+        lambda *args: controller,
+    )
+    flow = FlowHandler()
+    mock_hass = type(
+        "MockHass",
+        (),
+        {
+            "config_entries": type(
+                "Entries",
+                (),
+                {
+                    "flow": type("Flow", (), {"async_progress_by_handler": lambda *a, **k: []})(),
+                    "async_entry_for_domain_unique_id": lambda *a, **k: None,
+                },
+            )()
+        },
+    )()
+    flow.hass = mock_hass
+    flow.context = {}
+
+    # With custom name
+    result = await flow.async_step_user(
+        {
+            CONF_USERNAME: "pippo",
+            CONF_PASSWORD: "password",
+            CONF_DEVICE_ID: "SN123",
+            CONF_NAME: "MySolarSystem",
+        }
+    )
+    assert result["title"] == "AtonStorage MySolarSystem"
+
+    # With empty custom name
+    controller2, _ = portal_controller('{"serialNumber": "SN123"}')
+    monkeypatch.setattr(
+        "custom_components.atonstorage.config_flow.AtonStorage",
+        lambda *args: controller2,
+    )
+    flow2 = FlowHandler()
+    flow2.hass = mock_hass
+    flow2.context = {}
+    result_empty = await flow2.async_step_user(
+        {
+            CONF_USERNAME: "pippo",
+            CONF_PASSWORD: "password",
+            CONF_DEVICE_ID: "SN123",
+            CONF_NAME: "   ",
+        }
+    )
+    assert result_empty["title"] == "AtonStorage pippo"
+

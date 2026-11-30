@@ -12,6 +12,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     CONF_DEVICE_ID,
     CONF_MONITORED_VARIABLES,
+    CONF_NAME,
     CONF_PASSWORD,
     CONF_SCAN_INTERVAL,
     CONF_USERNAME,
@@ -58,6 +59,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
     user = entry.data.get(CONF_USERNAME)
     password = entry.data.get(CONF_PASSWORD)
     serial_number = entry.data.get(CONF_DEVICE_ID)
+    device_name = (entry.data.get(CONF_NAME) or "").strip() or user
     scan_interval = _entry_value(entry, CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
     sensors_selected = _entry_value(entry, CONF_MONITORED_VARIABLES, AVAILABLE_SENSORS)
 
@@ -79,6 +81,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         "coordinator": coordinator,
         "controller": controller,
         "username": user,
+        "device_name": device_name,
         "sensors_selected": sensors_selected,
     }
 

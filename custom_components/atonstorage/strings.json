@@ -7,11 +7,13 @@
           "username": "Username",
           "password": "Password",
           "device_id": "Serial number",
+          "name": "System name / ID (optional)",
           "scan_interval": "Scan interval (seconds)",
           "monitored_variables": "Sensors to create"
         },
         "data_description": {
-          "device_id": "Use the plant serial from the AtonStorage app or portal, not the 16-digit number on the inverter label."
+          "device_id": "Use the plant serial from the AtonStorage app or portal, not the 16-digit number on the inverter label.",
+          "name": "Optional custom name or identifier for this system (e.g. MySolarSystem or AtonStorage-12345). If left blank, username is used."
         }
       },
       "reauth_confirm": {

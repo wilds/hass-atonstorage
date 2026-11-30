@@ -10,6 +10,7 @@ from homeassistant.config_entries import ConfigEntry, ConfigFlow, OptionsFlow
 from homeassistant.const import (
     CONF_DEVICE_ID,
     CONF_MONITORED_VARIABLES,
+    CONF_NAME,
     CONF_PASSWORD,
     CONF_SCAN_INTERVAL,
     CONF_USERNAME,
@@ -46,6 +47,7 @@ DEVICE_SCHEMA = vol.Schema(
         vol.Required(CONF_USERNAME): str,
         vol.Required(CONF_PASSWORD): str,
         vol.Required(CONF_DEVICE_ID): str,
+        vol.Optional(CONF_NAME): str,
         vol.Optional(
             CONF_SCAN_INTERVAL, default=DEFAULT_SCAN_INTERVAL
         ): SCAN_INTERVAL_VALIDATOR,
@@ -113,8 +115,10 @@ class FlowHandler(ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(slugify(serial_number))
                 self._abort_if_unique_id_configured()
 
+                system_name = (user_input.get(CONF_NAME) or "").strip()
+                title_name = system_name if system_name else user_input.get(CONF_USERNAME)
                 return self.async_create_entry(
-                    title=f"{DEFAULT_NAME} {user_input.get(CONF_USERNAME)}",
+                    title=f"{DEFAULT_NAME} {title_name}",
                     data=user_input,
                 )
 
