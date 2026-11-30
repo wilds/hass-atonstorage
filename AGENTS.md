@@ -13,7 +13,7 @@ Single package, no build step, no frontend.
 - Lint: `pre-commit run --all-files` (black + flake8). flake8 config:
   max-line-length 127, only `E9,F63,F7,F82` selected.
 - Version bump: `version` in `custom_components/atonstorage/manifest.json` plus a
-  `vX.Y.Z` git tag. `hacs.json` holds the *minimum HA version* (2025.8.0), not the
+  `vX.Y.Z` Git tag. `hacs.json` holds the *minimum HA version* (2025.8.0), not the
   release version.
 
 ## Architecture
@@ -32,8 +32,8 @@ Single package, no build step, no frontend.
 - Entities are selected by **display name** via `CONF_MONITORED_VARIABLES`
   (`AVAILABLE_SENSORS` in `const.py`); binary sensors are gated by the
   `"BINARY SENSORS"` option.
-- Device identity: identifier `(DOMAIN, "AtonStorage " + username)`, device name =
-  username, `sw_version` = `fw_Scheda`. New entities must reuse this.
+- Device identity: identifier `(DOMAIN, "AtonStorage " + device_name)` (where `device_name` is `CONF_NAME` or fallback to `username`), device name =
+  `device_name`, `sw_version` = `fw_Scheda`. New entities must reuse this.
 
 ## Portal / domain quirks
 

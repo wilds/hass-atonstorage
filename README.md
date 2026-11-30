@@ -74,7 +74,7 @@ Enabled by ticking **BINARY SENSORS** during setup or in the options:
 - Energy flows: grid→house, solar→battery, solar→grid, battery→house,
   solar→house, grid→battery, battery→grid
 - EV status: off, on, charging, warning
-- Connectivity: WiFi
+- Connectivity: Wi-Fi
 - Problems: alarm active
 
 ## Development

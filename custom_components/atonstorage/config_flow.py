@@ -116,7 +116,9 @@ class FlowHandler(ConfigFlow, domain=DOMAIN):
                 self._abort_if_unique_id_configured()
 
                 system_name = (user_input.get(CONF_NAME) or "").strip()
-                title_name = system_name if system_name else user_input.get(CONF_USERNAME)
+                title_name = (
+                    system_name if system_name else user_input.get(CONF_USERNAME)
+                )
                 return self.async_create_entry(
                     title=f"{DEFAULT_NAME} {title_name}",
                     data=user_input,

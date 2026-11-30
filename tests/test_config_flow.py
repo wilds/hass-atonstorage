@@ -119,7 +119,9 @@ async def test_config_flow_custom_name(portal_controller, monkeypatch):
                 "Entries",
                 (),
                 {
-                    "flow": type("Flow", (), {"async_progress_by_handler": lambda *a, **k: []})(),
+                    "flow": type(
+                        "Flow", (), {"async_progress_by_handler": lambda *a, **k: []}
+                    )(),
                     "async_entry_for_domain_unique_id": lambda *a, **k: None,
                 },
             )()
@@ -157,4 +159,3 @@ async def test_config_flow_custom_name(portal_controller, monkeypatch):
         }
     )
     assert result_empty["title"] == "AtonStorage pippo"
-
