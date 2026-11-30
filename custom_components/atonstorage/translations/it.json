@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connetti al controller AtonStorage",
+        "data": {
+          "username": "Nome utente",
+          "password": "Password",
+          "device_id": "Numero di serie",
+          "name": "Nome sistema / ID (opzionale)",
+          "scan_interval": "Intervallo di scansione (secondi)",
+          "monitored_variables": "Sensori da creare"
+        },
+        "data_description": {
+          "device_id": "Usa la matricola impianto dall'app o dal portale AtonStorage, non il codice a 16 cifre sull'etichetta dell'inverter.",
+          "name": "Nome personalizzato o identificatore per questo impianto (es. MySolarSystem o AtonStorage-12345). Se lasciato vuoto, verrà utilizzato il nome utente."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Riautentica AtonStorage",
+        "description": "Il portale AtonStorage ha rifiutato la password memorizzata per {username}. Inseriscila di nuovo per riconnetterti.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Connessione non riuscita",
+      "invalid_auth": "Autenticazione non valida",
+      "username_required": "Il nome utente è obbligatorio",
+      "password_required": "La password è obbligatoria",
+      "serial_number_required": "Il numero di serie è obbligatorio",
+      "invalid_serial": "Il portale non ha restituito dati per questa matricola. Usa la matricola impianto mostrata nell'app o nel portale AtonStorage, non il codice a 16 cifre sull'etichetta dell'inverter.",
+      "unknown": "Errore imprevisto"
+    },
+    "abort": {
+      "already_configured": "Questo impianto è già configurato",
+      "reauth_successful": "Riautenticazione completata con successo"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni AtonStorage",
+        "data": {
+          "scan_interval": "Intervallo di scansione (secondi)",
+          "monitored_variables": "Sensori da creare"
+        }
+      }
+    }
+  }
+}
